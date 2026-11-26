@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CarMoni — A watchful eye on your parked car</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="style.css?v=14">
+</head>
+<body>
+<header><div class="w">
+  <a class="brand" href="#top">CarMoni</a>
+  <nav><a href="#why">Why</a><a href="#features">Features</a><a href="#goods">Accessories</a><a href="#services">Services</a><a href="#reporter">Reporter</a><a href="#download">Download</a><a href="#faq">FAQ</a></nav>
+  <a class="lang" href="index.html" lang="ko">한국어</a>
+  <a class="try" href="#download">Download</a>
+</div></header>
+
+<main>
+<div class="hero" id="top"><div class="w">
+  <div>
+    <div class="state"><i></i>Coming soon</div>
+    <h1>While you sleep,<br><span>CarMoni</span><br>watches your car</h1>
+    <p class="lead">Before a dead battery catches you out in the morning. We are building a service that warns you early when something may go wrong with your parked car.</p>
+    <div class="cta"><a class="btn" href="#download">Download</a><a class="btn o" href="#features">See features</a></div>
+  </div>
+  <figure class="night">
+    <div class="tabs" role="group" aria-label="Choose a situation"><button type="button" data-s="day" aria-pressed="true">One day</button><button type="button" data-s="spring" aria-pressed="false">Spring</button><button type="button" data-s="summer" aria-pressed="false">Summer</button><button type="button" data-s="autumn" aria-pressed="false">Autumn</button><button type="button" data-s="winter" aria-pressed="false">Winter</button><button type="button" data-s="camping" aria-pressed="false">Camping</button><button type="button" data-s="highway" aria-pressed="false">Highway</button></div>
+    <div class="nwin"><ol data-s="day">
+      <li><time>18:40</time><div><b style="color:var(--ok)">Parked</b><p>You left me on level B2.</p></div></li>
+      <li><time>19:05</time><div><b style="color:var(--cau)">A door is ajar</b><p>Please check the rear door.</p></div></li>
+      <li><time>19:30</time><div><b style="color:var(--cau)">A light is on</b><p>Did you forget the cabin light?</p></div></li>
+      <li><time>20:15</time><div><b style="color:var(--dan)">Check the back seat</b><p>Something is moving inside.</p></div></li>
+      <li><time>21:20</time><div><b style="color:var(--cau)">Rain is coming</b><p>A window is still open.</p></div></li>
+      <li><time>22:10</time><div><b style="color:var(--ok)">Watching</b><p>Sleep well. We will tell you if something changes.</p></div></li>
+      <li><time>23:35</time><div><b style="color:var(--dan)">Impact detected</b><p>Something may have hit your car.</p></div></li>
+      <li><time>00:20</time><div><b style="color:var(--cau)">Someone is at the door</b><p>There is movement by the handle.</p></div></li>
+      <li><time>01:05</time><div><b style="color:var(--dan)">Your car is tilting</b><p>Check whether it is being towed.</p></div></li>
+      <li><time>01:40</time><div><b style="color:var(--cau)">Heavy rain warning</b><p>Move your car if it is underground.</p></div></li>
+      <li><time>02:14</time><div><b style="color:var(--cau)">Your battery is getting weak</b><p>Try to drive a little longer today.</p></div></li>
+      <li><time>02:50</time><div><b style="color:var(--dan)">Water is getting in</b><p>Stay away from the car if unsafe.</p></div></li>
+      <li><time>03:25</time><div><b style="color:var(--dan)">Smoke detected</b><p>Keep back and call emergency services.</p></div></li>
+      <li><time>04:00</time><div><b style="color:var(--eng)">It is turning very cold</b><p>Mind your morning start.</p></div></li>
+      <li><time>04:30</time><div><b style="color:var(--dan)">Protecting your start</b><p>We saved enough power to start the engine.</p></div></li>
+      <li><time>06:10</time><div><b style="color:var(--cau)">Tire pressure is low</b><p>Check before you leave.</p></div></li>
+      <li><time>07:30</time><div><b style="color:var(--eng)">Engine started</b><p>Have a good day.</p></div></li>
+      <li><time>11:50</time><div><b style="color:var(--dan)">Unexpected engine start</b><p>If it was not you, check now.</p></div></li>
+      <li><time>13:15</time><div><b style="color:var(--dan)">The cabin is very hot</b><p>Check for children and pets.</p></div></li>
+      <li><time>14:05</time><div><b style="color:var(--cau)">Stale air inside</b><p>The cabin needs fresh air.</p></div></li>
+      <li><time>15:40</time><div><b style="color:var(--eng)">Strong sunlight</b><p>A sunshade would help.</p></div></li>
+      <li><time>17:20</time><div><b style="color:var(--cau)">Parked for a long time</b><p>Please start the engine once.</p></div></li>
+    </ol><ol data-s="spring" hidden>
+      <li><time>07:10</time><div><b style="color:var(--eng)">Heavy yellow dust</b><p>Check that the windows are closed.</p></div></li>
+      <li><time>08:30</time><div><b style="color:var(--cau)">High pollen today</b><p>Take care when airing the car.</p></div></li>
+      <li><time>11:20</time><div><b style="color:var(--cau)">Big temperature swing</b><p>The glass may fog up.</p></div></li>
+      <li><time>13:40</time><div><b style="color:var(--eng)">Warm sunshine</b><p>Check for food left inside.</p></div></li>
+      <li><time>15:05</time><div><b style="color:var(--cau)">Strong wind</b><p>Look for loose objects nearby.</p></div></li>
+      <li><time>17:50</time><div><b style="color:var(--cau)">A battery tired from winter</b><p>Consider having it checked.</p></div></li>
+      <li><time>19:30</time><div><b style="color:var(--ok)">Parked for the blossoms</b><p>We will remember the spot.</p></div></li>
+      <li><time>22:15</time><div><b style="color:var(--cau)">Spring rain</b><p>Your sunroof is open.</p></div></li>
+      <li><time>01:30</time><div><b style="color:var(--dan)">Impact detected</b><p>Something may have hit your car.</p></div></li>
+      <li><time>05:10</time><div><b style="color:var(--cau)">Mind the cats</b><p>Tap the hood before you set off.</p></div></li>
+    </ol><ol data-s="summer" hidden>
+      <li><time>09:00</time><div><b style="color:var(--cau)">Heatwave warning</b><p>Shade is a good idea.</p></div></li>
+      <li><time>12:10</time><div><b style="color:var(--dan)">The cabin is very hot</b><p>Check for children and pets.</p></div></li>
+      <li><time>12:45</time><div><b style="color:var(--dan)">Left something inside</b><p>Take your power bank and lighter.</p></div></li>
+      <li><time>14:30</time><div><b style="color:var(--eng)">Strong sunlight</b><p>A sunshade would help.</p></div></li>
+      <li><time>16:20</time><div><b style="color:var(--cau)">Sudden shower</b><p>A window is open.</p></div></li>
+      <li><time>19:40</time><div><b style="color:var(--cau)">Typhoon approaching</b><p>Avoid signs and trees.</p></div></li>
+      <li><time>22:05</time><div><b style="color:var(--cau)">Humidity is rising</b><p>Watch for mold.</p></div></li>
+      <li><time>01:15</time><div><b style="color:var(--dan)">Heavy rain warning</b><p>Move your car if it is underground.</p></div></li>
+      <li><time>02:40</time><div><b style="color:var(--dan)">Water is getting in</b><p>Stay away if unsafe.</p></div></li>
+      <li><time>04:20</time><div><b style="color:var(--dan)">Lightning and power cut</b><p>Check on the parking garage.</p></div></li>
+    </ol><ol data-s="autumn" hidden>
+      <li><time>07:00</time><div><b style="color:var(--cau)">Thick fog</b><p>Take care when you leave.</p></div></li>
+      <li><time>08:15</time><div><b style="color:var(--cau)">Leaves piling up</b><p>Clear around the wipers.</p></div></li>
+      <li><time>11:30</time><div><b style="color:var(--eng)">Autumn outing</b><p>We will remember where you parked.</p></div></li>
+      <li><time>14:10</time><div><b style="color:var(--eng)">Dry weather</b><p>Watch for cigarette butts nearby.</p></div></li>
+      <li><time>17:30</time><div><b style="color:var(--cau)">Droppings and berries</b><p>Clean them before the paint suffers.</p></div></li>
+      <li><time>20:00</time><div><b style="color:var(--cau)">Late-season storm</b><p>Watch for flying objects.</p></div></li>
+      <li><time>22:40</time><div><b style="color:var(--eng)">Nights are getting cold</b><p>We are keeping an eye on the battery.</p></div></li>
+      <li><time>00:55</time><div><b style="color:var(--cau)">Movement nearby</b><p>Someone is lingering.</p></div></li>
+      <li><time>03:20</time><div><b style="color:var(--cau)">Tire pressure is low</b><p>Check often as it gets colder.</p></div></li>
+      <li><time>05:40</time><div><b style="color:var(--cau)">Frost on the car</b><p>Leave a little earlier.</p></div></li>
+    </ol><ol data-s="winter" hidden>
+      <li><time>18:00</time><div><b style="color:var(--eng)">Cold wave warning</b><p>We will watch the battery tonight.</p></div></li>
+      <li><time>20:30</time><div><b style="color:var(--cau)">Snow expected</b><p>A windshield cover would help.</p></div></li>
+      <li><time>22:20</time><div><b style="color:var(--dan)">Air warning while camping</b><p>Open a window.</p></div></li>
+      <li><time>23:50</time><div><b style="color:var(--dan)">Carbon monoxide alert</b><p>Get out right away.</p></div></li>
+      <li><time>01:40</time><div><b style="color:var(--cau)">Snow is piling up</b><p>Watch for snow falling from roofs.</p></div></li>
+      <li><time>03:10</time><div><b style="color:var(--cau)">Your battery is getting weak</b><p>Try to drive a little longer today.</p></div></li>
+      <li><time>04:30</time><div><b style="color:var(--dan)">Protecting your start</b><p>We saved enough power to start.</p></div></li>
+      <li><time>06:00</time><div><b style="color:var(--eng)">Doors may freeze</b><p>Leave a little earlier.</p></div></li>
+      <li><time>06:40</time><div><b style="color:var(--cau)">Icy roads</b><p>Set off slowly.</p></div></li>
+      <li><time>07:30</time><div><b style="color:var(--eng)">Engine started</b><p>Have a warm day.</p></div></li>
+    </ol><ol data-s="camping" hidden>
+      <li><time>16:00</time><div><b style="color:var(--ok)">At the campsite</b><p>Turn on car camping mode.</p></div></li>
+      <li><time>18:20</time><div><b style="color:var(--cau)">Heavy power use</b><p>Check the cooler and lights.</p></div></li>
+      <li><time>19:45</time><div><b style="color:var(--cau)">Wind is picking up</b><p>Secure the tarp and chairs.</p></div></li>
+      <li><time>21:30</time><div><b style="color:var(--dan)">Battery running down</b><p>Keep enough to drive home.</p></div></li>
+      <li><time>22:50</time><div><b style="color:var(--cau)">Stale air inside</b><p>Open a window a little.</p></div></li>
+      <li><time>00:10</time><div><b style="color:var(--dan)">Carbon monoxide alert</b><p>Wake everyone and get out.</p></div></li>
+      <li><time>01:35</time><div><b style="color:var(--cau)">Movement outside</b><p>A person or animal may be near.</p></div></li>
+      <li><time>02:50</time><div><b style="color:var(--dan)">Rising water risk</b><p>Heavy rain warning. Move to higher ground.</p></div></li>
+      <li><time>04:40</time><div><b style="color:var(--eng)">Cold before dawn</b><p>Stay warm, and keep air moving.</p></div></li>
+      <li><time>08:00</time><div><b style="color:var(--eng)">Engine started</b><p>Safe drive home.</p></div></li>
+    </ol><ol data-s="highway" hidden>
+      <li><time>09:10</time><div><b style="color:var(--eng)">Long trip begins</b><p>Battery and tires checked.</p></div></li>
+      <li><time>10:40</time><div><b style="color:var(--cau)">Tire pressure is low</b><p>Check at the next rest area.</p></div></li>
+      <li><time>12:05</time><div><b style="color:var(--cau)">Charging problem</b><p>Find a repair shop soon.</p></div></li>
+      <li><time>13:20</time><div><b style="color:var(--dan)">Stopped on the shoulder?</b><p>Hazards on. Move somewhere safe.</p></div></li>
+      <li><time>13:22</time><div><b style="color:var(--dan)">Emergency report ready</b><p>Send your location right away.</p></div></li>
+      <li><time>14:00</time><div><b style="color:var(--eng)">Roadside help</b><p>Wait somewhere safe.</p></div></li>
+      <li><time>15:30</time><div><b style="color:var(--cau)">Rest area stop</b><p>Check the doors are locked.</p></div></li>
+      <li><time>15:45</time><div><b style="color:var(--dan)">Impact detected</b><p>Check your parked car.</p></div></li>
+      <li><time>23:10</time><div><b style="color:var(--cau)">Napping at a rest stop</b><p>Keep some air coming in.</p></div></li>
+      <li><time>23:55</time><div><b style="color:var(--dan)">Cabin air warning</b><p>Wake up and open a window.</p></div></li>
+    </ol></div>
+    <figcaption>Example app alerts, including features still in development.</figcaption>
+  </figure>
+</div></div>
+
+<section id="why"><div class="w">
+  <h2>Did you just leave me here alone?</h2>
+  <p class="sub">The door locks, your footsteps fade, and my long night begins. This is what can happen to me. The figures further down are from Korea.</p>
+  <div class="events">
+    <div class="ev" style="--c:var(--eng)"><h3>Weather and seasons</h3><ul><li><span class="pic" aria-hidden="true">🌬️</span><span>A storm threw signs and flowerpots at me</span></li><li><span class="pic" aria-hidden="true">🌳</span><span>A typhoon dropped a tree on me</span></li><li><span class="pic" aria-hidden="true">🌊</span><span>The water is rising around my wheels</span></li><li><span class="pic" aria-hidden="true">🌨️</span><span>Hail is pounding my roof and glass</span></li><li><span class="pic" aria-hidden="true">⛄</span><span>Snow and icicles fell on me from a roof</span></li><li><span class="pic" aria-hidden="true">🥶</span><span>It is so cold my battery has no strength</span></li><li><span class="pic" aria-hidden="true">🧊</span><span>My doors and wipers are frozen stiff</span></li><li><span class="pic" aria-hidden="true">🥵</span><span>I am boiling inside in this heat</span></li><li><span class="pic" aria-hidden="true">🌼</span><span>I am covered in dust, pollen and tree sap</span></li><li><span class="pic" aria-hidden="true">☔</span><span>Rain is pouring in through my open window</span></li><li><span class="pic" aria-hidden="true">⚡</span><span>Lightning and a power cut gave me a fright</span></li></ul></div>
+    <div class="ev" style="--c:var(--ok)"><h3>Animals</h3><ul><li><span class="pic" aria-hidden="true">🐈</span><span>A stray cat is hiding under my hood</span></li><li><span class="pic" aria-hidden="true">🐀</span><span>A rat is chewing my wires and hoses</span></li><li><span class="pic" aria-hidden="true">🐾</span><span>A cat walked over me and left claw marks</span></li><li><span class="pic" aria-hidden="true">🐕</span><span>A dog scratched my tires and doors</span></li><li><span class="pic" aria-hidden="true">🐦</span><span>Bird droppings are hurting my paint</span></li><li><span class="pic" aria-hidden="true">🐣</span><span>A bird is nesting in one of my gaps</span></li><li><span class="pic" aria-hidden="true">🐝</span><span>A bee flew in through my open window</span></li><li><span class="pic" aria-hidden="true">🦌</span><span>An animal from the hills is sniffing around me</span></li></ul></div>
+    <div class="ev" style="--c:var(--dan)"><h3>People</h3><ul><li><span class="pic" aria-hidden="true">🍺</span><span>A drunk man just kicked me</span></li><li><span class="pic" aria-hidden="true">✋</span><span>Someone is trying my door handles</span></li><li><span class="pic" aria-hidden="true">🔨</span><span>They broke my window and took your things</span></li><li><span class="pic" aria-hidden="true">🕵️</span><span>A stranger is trying to take me away</span></li><li><span class="pic" aria-hidden="true">🔧</span><span>My tires and parts have gone missing</span></li><li><span class="pic" aria-hidden="true">🔑</span><span>Someone scratched me on purpose</span></li><li><span class="pic" aria-hidden="true">🧒</span><span>Children are sitting on top of me</span></li><li><span class="pic" aria-hidden="true">⚽</span><span>A ball hit my glass and mirror</span></li><li><span class="pic" aria-hidden="true">🔩</span><span>Someone is removing my plates</span></li><li><span class="pic" aria-hidden="true">👀</span><span>A stranger keeps lingering beside me</span></li><li><span class="pic" aria-hidden="true">🚬</span><span>Someone tossed a cigarette butt next to me</span></li></ul></div>
+    <div class="ev" style="--c:var(--cau)"><h3>Parking lots and roads</h3><ul><li><span class="pic" aria-hidden="true">🚙</span><span>The car next door dinged me</span></li><li><span class="pic" aria-hidden="true">💨</span><span>A car scraped me and drove off</span></li><li><span class="pic" aria-hidden="true">🛒</span><span>Carts, bikes and scooters bumped into me</span></li><li><span class="pic" aria-hidden="true">💥</span><span>The car behind backed into me</span></li><li><span class="pic" aria-hidden="true">⛰️</span><span>I keep slipping on this slope</span></li><li><span class="pic" aria-hidden="true">🚛</span><span>I am being towed away right now</span></li><li><span class="pic" aria-hidden="true">🚧</span><span>A stone from the building site hit me</span></li><li><span class="pic" aria-hidden="true">🔥</span><span>Fire from the next car is spreading to me</span></li><li><span class="pic" aria-hidden="true">🚫</span><span>Another car has me boxed in</span></li></ul></div>
+    <div class="ev" style="--c:#C79BFF"><h3>What happens to my body</h3><ul><li><span class="pic" aria-hidden="true">💡</span><span>You left my lights on</span></li><li><span class="pic" aria-hidden="true">🚪</span><span>My door or trunk is not quite shut</span></li><li><span class="pic" aria-hidden="true">📹</span><span>The dash cam drains me all night</span></li><li><span class="pic" aria-hidden="true">🔋</span><span>I have been alone so long my strength is gone</span></li><li><span class="pic" aria-hidden="true">🎈</span><span>My tires are slowly losing air</span></li><li><span class="pic" aria-hidden="true">💧</span><span>My coolant and oil are leaking</span></li><li><span class="pic" aria-hidden="true">🌡️</span><span>Something electrical is making me run hot</span></li></ul></div>
+    <div class="ev" style="--c:#FF9EC4"><h3>What you left inside me</h3><ul><li><span class="pic" aria-hidden="true">👶</span><span>Your child is still asleep in the back</span></li><li><span class="pic" aria-hidden="true">🐶</span><span>Your pet is waiting inside me</span></li><li><span class="pic" aria-hidden="true">🔌</span><span>Your power bank is swelling</span></li><li><span class="pic" aria-hidden="true">♨️</span><span>Your lighter and spray cans are heating up</span></li><li><span class="pic" aria-hidden="true">🍱</span><span>Your food and medicine are spoiling</span></li><li><span class="pic" aria-hidden="true">🎒</span><span>Everyone can see your bag and laptop</span></li></ul></div>
+  </div>
+  <p class="evnote">No product can prevent them all. CarMoni aims to watch over your time away, one step at a time. Here are some of them in numbers.</p>
+  <div class="facts">
+    <div class="fact"><div class="n" style="color:var(--cau)">62%</div><h3>Cold-snap callouts are about batteries</h3><p>Of 314,184 roadside callouts on December 12–16, 2022, 194,054 were for battery charging.</p><a href="https://www.dailian.co.kr/news/view/1187280/" target="_blank" rel="noopener">Dailian, data from four insurers (Korean)</a></div>
+    <div class="fact"><div class="n" style="color:var(--dan)">62℃</div><h3>Inside a parked car in summer</h3><p>After 4 hours parked on a 34℃ day, a black car reached 62.1℃ at the driver seat and 85.5℃ on the dashboard.</p><a href="https://v.daum.net/v/20260807073601942" target="_blank" rel="noopener">Maeil Business, KoROAD test, August 2026 (Korean)</a></div>
+    <div class="fact"><div class="n" style="color:var(--eng)">30.2%</div><h3>Parking accidents</h3><p>Share of property-damage insurance claims that happened during parking. Based on 2014 data.</p><a href="https://m.seoul.co.kr/news/society/2017/01/29/20170129500034" target="_blank" rel="noopener">Seoul Shinmun, KIDI analysis (Korean)</a></div>
+  </div>
+</div></section>
+
+<section id="features"><div class="w">
+  <h2>What CarMoni is built to do</h2>
+  <p class="sub">We are still testing and building, so details may change by launch.</p>
+  <dl class="feats">
+    <div><dt>Early battery warnings</dt><dd>Know before starting the car becomes a problem.</dd></div>
+    <div><dt>Start protection</dt><dd>Stops the cause of drain when your battery is at risk.</dd></div>
+    <div><dt>Engine and door alerts</dt><dd>Hear about changes in your car while you are away.</dd></div>
+    <div><dt>Heat and freeze alerts</dt><dd>Know when the cabin reaches a dangerous temperature.</dd></div>
+    <div><dt>Impact alerts and emergency help</dt><dd>Learn about bumps while parked and get help reporting emergencies.</dd></div>
+    <div><dt>Add only what you need</dt><dd>Expand with the features you choose.</dd></div>
+  </dl>
+</div></section>
+
+<section id="goods"><div class="w">
+  <h2>Expand as you need</h2>
+  <p class="sub">Start with the basics and add what suits your car and your life.</p>
+  <h3 class="gh" style="--c:var(--ok)">Add-on sensors</h3>
+  <ul class="goods" style="--c:var(--ok)"><li><span class="pic" aria-hidden="true">🌡️</span><div><b>Temperature and humidity</b><small>Heat, cold and fogging</small></div></li><li><span class="pic" aria-hidden="true">🚪</span><div><b>Door open</b><small>Doors, trunk and windows</small></div></li><li><span class="pic" aria-hidden="true">💥</span><div><b>Impact</b><small>Even small door dings</small></div></li><li><span class="pic" aria-hidden="true">🌊</span><div><b>Water and rain</b><small>When water or rain gets in</small></div></li><li><span class="pic" aria-hidden="true">🔥</span><div><b>Smoke and gas</b><small>Burning smells and bad air</small></div></li><li><span class="pic" aria-hidden="true">👶</span><div><b>People and pets</b><small>Children and pets left behind</small></div></li><li><span class="pic" aria-hidden="true">📷</span><div><b>Camera</b><small>A photo when you need it</small></div></li><li><span class="pic" aria-hidden="true">🌬️</span><div><b>Air quality</b><small>Dust and stale air</small></div></li></ul>
+  <h3 class="gh" style="--c:var(--eng)">Car care accessories</h3>
+  <ul class="goods" style="--c:var(--eng)"><li><span class="pic" aria-hidden="true">⚡</span><div><b>Jump starter</b><small>Emergency start battery</small></div></li><li><span class="pic" aria-hidden="true">🔌</span><div><b>Maintenance charger</b><small>For long parking</small></div></li><li><span class="pic" aria-hidden="true">☀️</span><div><b>Solar panel</b><small>Top up from sunlight</small></div></li><li><span class="pic" aria-hidden="true">🧣</span><div><b>Battery warmer cover</b><small>For cold snaps</small></div></li><li><span class="pic" aria-hidden="true">💨</span><div><b>Window fan</b><small>Vent heat and stale air</small></div></li><li><span class="pic" aria-hidden="true">⭕</span><div><b>Tire pressure caps</b><small>Spot low tires</small></div></li><li><span class="pic" aria-hidden="true">😎</span><div><b>Sunshade</b><small>Keep the cabin cooler</small></div></li><li><span class="pic" aria-hidden="true">🐻</span><div><b>Character case</b><small>A CarMoni friend for your dash</small></div></li></ul>
+  <h3 class="gh" style="--c:var(--cau)">Safety and camping</h3>
+  <ul class="goods" style="--c:var(--cau)"><li><span class="pic" aria-hidden="true">🧯</span><div><b>Car extinguisher</b><small>Be ready for fire</small></div></li><li><span class="pic" aria-hidden="true">🔨</span><div><b>Escape hammer and belt cutter</b><small>To get out fast</small></div></li><li><span class="pic" aria-hidden="true">🚨</span><div><b>Carbon monoxide alarm</b><small>For car camping</small></div></li><li><span class="pic" aria-hidden="true">🔔</span><div><b>Emergency button</b><small>A physical button to press</small></div></li></ul>
+</div></section>
+
+<section id="services"><div class="w">
+  <h2>Extra services</h2>
+  <p class="sub">We want to go beyond alerts and connect you with the help you need.</p>
+  <ul class="goods" style="--c:#C79BFF"><li><span class="pic" aria-hidden="true">🚚</span><div><b>Roadside help</b><small>Request it when you are stuck</small></div></li><li><span class="pic" aria-hidden="true">🔋</span><div><b>Battery replacement visit</b><small>Book when it is time</small></div></li><li><span class="pic" aria-hidden="true">🔧</span><div><b>Repair shop booking</b><small>When a check is due</small></div></li><li><span class="pic" aria-hidden="true">🚕</span><div><b>Designated driver</b><small>When you have been drinking</small></div></li><li><span class="pic" aria-hidden="true">📒</span><div><b>Automatic car log</b><small>Parking and start records</small></div></li><li><span class="pic" aria-hidden="true">📄</span><div><b>Car history report</b><small>When you sell your car</small></div></li><li><span class="pic" aria-hidden="true">👨‍👩‍👧</span><div><b>Family alerts</b><small>Look after your parents’ car too</small></div></li><li><span class="pic" aria-hidden="true">🏢</span><div><b>Fleet management</b><small>Many cars on one screen</small></div></li></ul>
+  <p class="gnote">All accessories and services are in development. Range, pricing and partners will be announced once decided.</p>
+</div></section>
+
+<section id="reporter"><div class="w">
+  <div class="rep">
+    <div class="badge" aria-hidden="true"><small>CarMoni</small><b>Reporter</b><span>Appointed</span></div>
+    <div>
+      <h2>Install it, and you are<br>a CarMoni Reporter</h2>
+      <p class="sub">When you install CarMoni, you are automatically appointed a <b>CarMoni Reporter</b>. News from where your car is parked adds up to help look after our neighbourhoods.</p>
+      <p class="reptag">Help create news from your neighbourhood and earn points.</p>
+      <ul>
+        <li><b>Appointment</b>Your reporter badge arrives with installation.</li>
+        <li><b>Keep it on</b>There is little to do. Agree, leave it on, and you are taking part.</li>
+        <li><b>Add sensors</b>Add the sensors you like to widen your reporting.</li>
+        <li><b>Quick checks</b>When reminded, check that your sensors work.</li>
+        <li><b>Points</b>We are preparing points for your activity, to spend on your subscription or accessories.</li>
+      </ul>
+      <p class="repfoot">Only people who agree take part. We do not ask for your name or plate number, and photos and sound are not sent.</p>
+    </div>
+  </div>
+  <div class="town">
+    <div><h2>Neighbourhood news,<br>right in your hand</h2><p class="sub">Read what nearby reporters help create, as easily as a local board. It tells you what is happening now, not a forecast.</p></div>
+    <figure class="feed">
+      <div class="feedtop"><b>News near you</b></div>
+      <ul tabindex="0">
+        <li><span class="pic" aria-hidden="true">☔</span><div><span class="tag">Weather</span><b>Rain has just started</b><p>Check if you left a window open.</p><small>Just now · 300m · Helpful 12</small></div></li>
+        <li><span class="pic" aria-hidden="true">🥶</span><div><span class="tag">Cold</span><b>It suddenly turned very cold</b><p>Mind your morning start.</p><small>10 min ago · 800m · Helpful 27</small></div></li>
+        <li><span class="pic" aria-hidden="true">🌊</span><div><span class="tag">Flood</span><b>Water is entering a parking garage</b><p>Stay away and put safety first.</p><small>18 min ago · 1.2km · Helpful 64</small></div></li>
+        <li><span class="pic" aria-hidden="true">⛄</span><div><span class="tag">Snow</span><b>Snow is starting to settle</b><p>Set off slowly.</p><small>32 min ago · 500m · Helpful 19</small></div></li>
+        <li><span class="pic" aria-hidden="true">🌬️</span><div><span class="tag">Wind</span><b>Strong gusts</b><p>Look at where you park near signs and trees.</p><small>1 hr ago · 2km · Helpful 8</small></div></li>
+        <li><span class="pic" aria-hidden="true">🥵</span><div><span class="tag">Heat</span><b>Very hot out of the shade</b><p>Check nothing is left in your car.</p><small>2 hr ago · 700m · Helpful 15</small></div></li>
+      </ul>
+      <figcaption>Example screen. Neighbourhood news is still in development.</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section id="download"><div class="w">
+  <h2>Download</h2>
+  <p class="sub">The PC preview comes first. Phone apps will be available here when they are ready.</p>
+  <div class="dl">
+    <div class="os"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>
+      <h3>PC (Windows)</h3><p>Preview in Korean. Opens in Chrome or Edge.</p>
+      <a class="btn" href="../app/index.html">Open PC preview</a></div>
+    <div class="os"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10.5 18.5h3"/></svg>
+      <h3>Android</h3><p>The app for Android phones.</p>
+      <span class="btn" aria-disabled="true">Coming soon</span></div>
+    <div class="os"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M10 5h4"/></svg>
+      <h3>iPhone</h3><p>The app for iPhone.</p>
+      <span class="btn" aria-disabled="true">Coming soon</span></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="w two">
+  <div><h2>We do not ask whose car it is</h2><p class="sub">We design the service not to collect names, addresses or plate numbers.</p></div>
+  <div>
+    <details><summary>Can I buy it now?</summary><p>Not yet. We are testing and preparing.</p></details>
+    <details><summary>Does it prevent door dings?</summary><p>It cannot prevent accidents. We are working on alerts and records.</p></details>
+    <details><summary>How much will it cost?</summary><p>Pricing is not decided yet.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="w">CarMoni · A service in development. Features and screens may change.</div></footer>
+<script src="roll.js?v=3"></script>
+</body>
+</html>

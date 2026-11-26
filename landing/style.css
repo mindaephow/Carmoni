@@ -1,0 +1,147 @@
+/* 방향: 밤 주차장. 하룻밤 동안 온 알림이 주인공이고 나머지는 조용하게. 색은 앱과 같은 값. */
+:root{
+  --ink:#0E1A2B;--deep:#091220;--panel:#16263A;--line:#2A3C52;--text:#EDF1F5;--muted:#8C9BAE;
+  --ok:#43B8A6;--cau:#F0A83A;--dan:#E2484F;--eng:#6FA8FF;
+  --body:"IBM Plex Sans KR","Malgun Gothic",sans-serif;--num:"IBM Plex Mono",Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);line-height:1.7;word-break:keep-all}
+html[lang="en"] body{word-break:normal}
+a{color:inherit;text-decoration:none}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ok);outline-offset:3px}
+section[id]{scroll-margin-top:24px}
+.w{max-width:1080px;margin:0 auto;padding-inline:20px}
+header{position:sticky;top:0;background:var(--ink);border-bottom:1px solid var(--line);z-index:5}
+header .w{display:flex;align-items:center;gap:24px;height:64px}
+.brand{display:flex;align-items:baseline;gap:8px;font-size:21px;font-weight:700;letter-spacing:-.5px}
+.brand small{font:400 12px var(--num);color:var(--muted);letter-spacing:.08em}
+nav{margin-left:auto;display:flex;gap:26px;font-size:14px;color:var(--muted)}
+nav a:hover,.lang:hover{color:var(--text)}
+.lang{font-size:13px;color:var(--muted);white-space:nowrap}
+.try{font-size:14px;font-weight:500;border:1px solid var(--ok);color:var(--ok);border-radius:8px;padding:6px 14px;white-space:nowrap}
+
+.hero{padding:80px 0 0}
+.hero .w{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+.state{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--cau)}
+.state i{width:8px;height:8px;border-radius:50%;background:var(--cau)}
+h1{font-size:clamp(38px,5.6vw,64px);line-height:1.18;letter-spacing:-2px;margin:18px 0 20px;font-weight:700;text-wrap:balance}
+h1 span{color:var(--ok)}
+.lead{font-size:18px;font-weight:300;color:var(--muted);max-width:30em;margin:0 0 32px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 26px;border-radius:10px;background:var(--ok);color:var(--deep);font-weight:700}
+.btn.o{background:none;color:var(--text);border:1px solid var(--line);font-weight:500}
+
+.night{background:var(--deep);border:1px solid var(--line);border-radius:24px;padding:24px;margin:0}
+.night figcaption{font-size:12.5px;color:var(--muted);margin-top:16px}
+.night ol{list-style:none;margin:0;padding:0}
+.night li{display:grid;grid-template-columns:56px 1fr;gap:14px;padding:15px 0;border-top:1px solid var(--line)}
+.night li:first-child{border-top:0;padding-top:0}
+.night time{font:500 14px/1.9 var(--num);color:var(--muted);font-variant-numeric:tabular-nums}
+.night b{display:block;font-weight:500;font-size:16px}
+.night p{margin:0;font-size:13.5px;color:var(--muted)}
+
+section{padding:96px 0 0}
+h2{font-size:clamp(26px,3.6vw,38px);line-height:1.35;letter-spacing:-1px;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 36px;max-width:38em}
+.events{columns:3 280px;column-gap:16px}
+.ev{break-inside:avoid;background:var(--panel);border-radius:18px;padding:22px 22px 14px;margin-bottom:16px}
+.ev h3{margin:0 0 8px;font-size:17px;font-weight:700;color:var(--c)}
+.ev ul{list-style:none;margin:0;padding:0}
+.ev li{padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.evnote{margin:12px 0 56px;color:var(--muted);font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.fact{padding:26px 28px 0 0}
+.fact+.fact{border-left:1px solid var(--line);padding-left:28px}
+.fact .n{font:400 52px/1.1 var(--num);letter-spacing:-2px}
+.fact h3{margin:12px 0 4px;font-size:17px;font-weight:500}
+.fact p{margin:0;font-size:14.5px;color:var(--muted)}
+.fact a{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+
+.feats{margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+.feats div{padding:22px 0;border-top:1px solid var(--line)}
+.feats dt{font-weight:500;font-size:19px}
+.feats dd{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+
+.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.os{display:flex;flex-direction:column;background:var(--panel);border-radius:18px;padding:26px}
+.os svg{width:40px;height:40px;fill:none;stroke:var(--text);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.os h3{margin:16px 0 2px;font-size:19px;font-weight:500}
+.os p{margin:0 0 22px;color:var(--muted);font-size:14.5px}
+.os .btn{margin-top:auto}
+.os .btn[aria-disabled]{background:none;border:1px dashed var(--line);color:var(--muted);font-weight:500}
+
+.two{display:grid;grid-template-columns:1fr 1.4fr;gap:48px}
+details{border-top:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:500}
+details p{margin:10px 0 0;color:var(--muted)}
+footer{margin-top:96px;border-top:1px solid var(--line);padding:30px 0 44px;font-size:13px;color:var(--muted)}
+@media (max-width:860px){
+  nav{display:none}.lang{margin-left:auto}header .w{gap:14px}
+  .hero{padding-top:48px}
+  .hero .w,.facts,.feats,.two,.dl{grid-template-columns:1fr}
+  .fact,.fact+.fact{border-left:0;padding:24px 0 20px;border-bottom:1px solid var(--line)}
+  section{padding-top:72px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.events.rolling{columns:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rolling .ev{margin:0;min-width:0;padding-bottom:6px;cursor:pointer}
+.rolling .win{height:240px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent)}
+.rolling .ev h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rolling ul{animation:roll linear infinite}
+.rolling li{height:48px;overflow:hidden;display:flex;align-items:center;padding:0;line-height:1.35}
+.rolling .ev:hover ul,.rolling .ev:focus-visible ul,.rolling .ev.stop ul{animation-play-state:paused}
+@keyframes roll{to{transform:translateY(-50%)}}
+@media (max-width:860px){.events.rolling{grid-template-columns:1fr}.rolling .win{height:240px}}
+.ev li{display:flex;align-items:center;gap:12px;min-width:0}
+.ev li>span:last-child{min-width:0}
+.ev .pic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:20px/1 "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;background:var(--deep);border:1.5px solid var(--c)}
+.nwin{height:332px;overflow-y:auto}
+.night li{height:83px;overflow:hidden;align-content:center;padding:0;border-top:0;border-bottom:1px solid var(--line)}
+.night li b,.night li p{line-height:1.45}
+.night.rolling .nwin{overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(transparent,#000 5%,#000 95%,transparent)}
+.night.rolling{cursor:pointer}
+.night.rolling ol{animation:roll 66s linear infinite}
+.night.rolling:hover ol,.night.rolling:focus-visible ol,.night.rolling.stop ol{animation-play-state:paused}
+.night [hidden]{display:none}
+.night .tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}
+.night .tabs button{font:500 13px var(--body);color:var(--muted);background:none;border:1px solid var(--line);border-radius:20px;padding:4px 9px;cursor:pointer;white-space:nowrap}
+.night .tabs button[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:var(--deep)}
+.night .tabs button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.rep{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center;background:var(--panel);border-radius:24px;padding:44px}
+.rep>div{min-width:0}
+.badge{width:200px;height:200px;border-radius:50%;border:3px solid var(--ok);outline:1px dashed var(--ok);outline-offset:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.35;margin:10px}
+.badge small{font:500 13px var(--num);color:var(--muted);letter-spacing:.1em}
+.badge b{font-size:32px}
+.badge span{font-size:13px;color:var(--deep);background:var(--ok);border-radius:20px;padding:1px 14px;margin-top:8px}
+.rep .sub{margin-bottom:18px}.rep .sub b{color:var(--ok);font-weight:500}
+.rep ul{list-style:none;margin:0;padding:0}
+.rep li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px}
+.rep li b{color:var(--text);font-weight:500}
+@media (max-width:860px){.rep{grid-template-columns:1fr;gap:28px;padding:26px;justify-items:center}.rep li{grid-template-columns:90px 1fr}}
+.reptag{margin:0 0 14px;font-size:18px;font-weight:500;color:var(--cau)}
+.repfoot{margin:6px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.town{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:56px}
+.town>*{min-width:0}
+.feed{margin:0;background:var(--deep);border:1px solid var(--line);border-radius:24px;padding:20px}
+.feedtop{font-size:18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.feed ul{list-style:none;margin:0;padding:0;height:400px;overflow-y:auto;scrollbar-width:thin}
+.feed li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.feed .pic{flex:none;width:52px;height:52px;border-radius:14px;background:var(--panel);display:grid;place-items:center;font:26px/1 "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
+.feed li div{min-width:0}
+.feed .tag{font-size:12px;color:var(--ok);border:1px solid var(--line);border-radius:6px;padding:0 7px}
+.feed b{display:block;font-weight:500;margin-top:4px}
+.feed p{margin:0;font-size:14px;color:var(--muted)}
+.feed small{font-size:12px;color:var(--muted)}
+.feed figcaption{font-size:12.5px;color:var(--muted);margin-top:14px}
+@media (max-width:860px){.town{grid-template-columns:1fr;gap:20px}}
+.gh{margin:26px 0 12px;font-size:17px;color:var(--c)}
+.goods{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.goods li{display:flex;flex-direction:column;gap:12px;min-width:0;background:var(--panel);border-radius:16px;padding:18px}
+.goods .pic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:23px/1 "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;background:var(--deep);border:1.5px solid var(--c)}
+.goods b{display:block;font-weight:500;font-size:15.5px;line-height:1.45}
+.goods small{display:block;font-size:13px;color:var(--muted)}
+.gnote{margin:18px 0 0;font-size:13px;color:var(--muted)}
+@media (max-width:860px){nav{display:none}.goods{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:861px) and (max-width:1060px){nav{gap:14px;font-size:13px}}
