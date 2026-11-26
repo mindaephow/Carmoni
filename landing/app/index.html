@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>카모니 PC 시험판</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;700&display=swap">
+<link rel="stylesheet" href="app.css?v=3">
+</head>
+<body>
+<div class="wrap">
+  <aside class="side">
+    <h1>카모니 PC 시험판</h1>
+    <p>가운데는 휴대폰 앱과 같은 화면이에요. 오른쪽에서 BM6를 연결하거나 가짜 BM6로 시험해요.</p>
+    <ul class="steps" id="steps"></ul>
+    <div class="tip"><a href="../index.html">서비스 소개 페이지 보기</a></div>
+  </aside>
+
+  <div class="device" aria-label="앱 화면">
+    <div class="speaker"></div>
+    <div class="screen">
+
+      <section class="view" data-v="intro" hidden>
+        <div class="top" style="justify-content:flex-end"><button class="back" data-go="start" style="font-size:15px">건너뛰기</button></div>
+        <div class="slides" id="slides">
+          <div class="slide"><div class="art"><div class="artv" style="color:var(--cau)">11.9<span>V</span></div><div class="artchips"><span class="artcut">블랙박스 자동 차단</span><span class="artcut">등 켜 둠 감지</span></div></div>
+            <span class="wb" style="--w:var(--cau)">⚠ 한파 출동 10건 중 6건은 배터리 방전</span><h2 class="ih">방전 원인 자동 차단!</h2><p class="sub">주차 중 배터리를 먹는 블랙박스를 알아서 끊고, 등을 켜 두고 내리면 바로 알려요.</p></div>
+          <div class="slide"><div class="art"><div class="artv" style="font-size:44px;font-weight:300">충격 감지</div><div class="artchips"><span class="artcut">즉시 알림</span><span class="artcut">사진·위치 기록</span></div></div>
+            <span class="wb" style="--w:var(--dan)">⚠ 교통사고 10건 중 3건은 주차 중</span><h2 class="ih">주차 중 충격 즉시 알림!</h2><p class="sub">내가 없는 사이 생긴 일도 바로 확인해요.</p></div>
+          <div class="slide"><div class="art"><div class="artv" style="color:var(--dan)">62<span>°C</span></div><div class="artchips"><span class="artcut">아이·반려동물</span><span class="artcut">보조배터리·라이터</span></div></div>
+            <span class="wb" style="--w:var(--dan)">⚠ 한여름 4시간 주차, 운전석 62도</span><h2 class="ih">차 안 고온 즉시 경고!</h2><p class="sub">차 안 온도가 위험해지면 바로 알려요.</p></div>
+          <div class="slide"><div class="art"><div class="artsos">긴급 신고<small>3초 길게 누르기</small></div></div>
+            <span class="wb" style="--w:var(--dan)">⚠ 위급한 순간, 전화 걸 틈도 없어요</span><h2 class="ih">112·119 원터치 신고!</h2><p class="sub">위치와 차량 정보로 바로 신고해요.</p></div>
+        </div>
+        <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="foot"><button class="btn" id="introNext">다음</button></div>
+      </section>
+
+      <section class="view" data-v="start" hidden>
+        <div style="flex:1"></div>
+        <div class="logo"><div class="batt"></div></div>
+        <h2 style="font-size:27px">차 배터리와 차 안을<br>카모니가 지켜 드려요</h2>
+        <p class="sub">시동이 꺼진 동안 배터리를 확인해 알려 드려요.</p>
+        <div class="foot">
+          <button class="btn" data-go="car">BM6로 먼저 시험하기</button>
+          <button class="btn o" disabled>기기 QR코드 등록 (준비 중)</button>
+          <div class="note" style="text-align:center">회원가입 없이 시작해요.<br>이름, 주소, 차량번호는 묻지 않아요.</div>
+        </div>
+      </section>
+
+      <section class="view" data-v="car" hidden>
+        <div class="top"><button class="back" data-go="start" aria-label="뒤로">‹</button>차량 정보<span class="r">1 / 3</span></div>
+        <div class="bar"><i class="on"></i><i></i><i></i></div>
+        <h2>어떤 차에 다셨나요?</h2>
+        <p class="sub">사진·차대번호로 자동 입력하는 기능은 준비 중이에요.</p>
+        <span class="lbl">제조사</span>
+        <div class="chips" data-group="maker"><button class="chip">현대</button><button class="chip">기아</button><button class="chip">제네시스</button><button class="chip">KGM</button><button class="chip">르노</button><button class="chip">쉐보레</button><button class="chip">수입차</button></div>
+        <label class="lbl" for="model">차종</label><input id="model" placeholder="예: 쏘렌토" autocomplete="off">
+        <label class="lbl" for="year">연식</label><select id="year"></select>
+        <span class="lbl">연료</span>
+        <div class="chips" data-group="fuel"><button class="chip">가솔린</button><button class="chip">디젤</button><button class="chip">하이브리드</button><button class="chip">LPG</button><button class="chip">전기</button></div>
+        <div class="foot"><button class="btn" data-go="battery">다음</button><div class="note">입력한 내용은 이 컴퓨터에만 저장해요.</div></div>
+      </section>
+
+      <section class="view" data-v="battery" hidden>
+        <div class="top"><button class="back" data-go="car" aria-label="뒤로">‹</button>배터리 정보<span class="r">2 / 3</span></div>
+        <div class="bar"><i class="on"></i><i class="on"></i><i></i></div>
+        <h2>배터리를 알려 주세요</h2>
+        <p class="sub">종류를 고르면 알림 기준 전압이 정해져요.</p>
+        <span class="lbl">종류</span>
+        <div class="chips" data-group="btype"><button class="chip">일반(MF)</button><button class="chip">AGM</button><button class="chip">EFB</button><button class="chip">모르겠어요</button></div>
+        <span class="lbl">용량</span>
+        <div class="chips" data-group="cap"><button class="chip">1.3Ah(시험용)</button><button class="chip">60Ah</button><button class="chip">70Ah</button><button class="chip">80Ah</button><button class="chip">90Ah</button><button class="chip">100Ah</button></div>
+        <div class="foot"><button class="btn" data-go="alerts">다음</button></div>
+      </section>
+
+      <section class="view" data-v="alerts" hidden>
+        <div class="top"><button class="back" data-go="battery" aria-label="뒤로">‹</button>알림 설정<span class="r">3 / 3</span></div>
+        <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <h2>언제 알려 드릴까요?</h2>
+        <div class="hint" id="recommend"></div>
+        <label class="lbl" for="thLow">배터리 낮음 기준 (V)</label><input id="thLow" type="number" step="0.1" min="9" max="15">
+        <label class="lbl" for="thCut">방전 위험 기준 (V)</label><input id="thCut" type="number" step="0.1" min="9" max="15">
+        <p class="note">시험할 때는 낮음 기준을 13.5로 올리면 방전하지 않고도 알림을 확인할 수 있어요.</p>
+        <button class="btn o" id="thReset" style="height:46px">추천값으로 되돌리기</button>
+        <span class="lbl">같은 알림 다시 보내는 간격</span>
+        <div class="chips" data-group="cool"><button class="chip" data-val="30">30초 (시험)</button><button class="chip" data-val="1800">30분</button><button class="chip" data-val="21600">6시간</button></div>
+        <div class="foot"><button class="btn" data-go="dash">설정 마치기</button></div>
+      </section>
+
+      <section class="view" data-v="dash" hidden>
+        <div class="top"><span id="carName">내 차</span><span class="r" id="watch">○ 연결 안 됨</span></div>
+        <div class="vrow"><span class="vv" id="dV">--.--</span><span class="vu">V</span>
+          <div class="vs"><b id="dState">측정 전</b><span id="dSub">BM6를 연결해 주세요</span></div></div>
+        <div class="vbar" id="vbar"></div>
+        <div class="cards">
+          <button class="card" data-go="features"><span class="ct">기능</span><b id="fSum"></b><small id="fAlert">이상 없음</small></button>
+          <button class="card" data-go="sensors"><span class="ct">센서</span><b id="sSum">0개 연결</b><small id="sSub">BM6</small></button>
+        </div>
+        <div class="hint" id="dHint"></div>
+        <div style="display:flex;gap:18px;margin-top:14px"><button class="linkbtn" data-go="log">알림 기록</button><button class="linkbtn" data-go="history">측정 기록</button><button class="linkbtn" data-go="alerts">알림 설정</button></div>
+        <div class="sos" id="sos" tabindex="0" role="button" aria-label="긴급 신고, 3초 동안 길게 누르세요"><i id="sosFill"></i><span><b id="sosT">긴급 신고</b><small id="sosS">112 · 119, 3초 길게 누르기</small></span></div>
+      </section>
+
+      <section class="view" data-v="features" hidden>
+        <div class="top"><button class="back" data-go="dash" aria-label="뒤로">‹</button>기능<span class="r" id="fCount"></span></div>
+        <p class="sub" style="margin-top:12px">측정값으로 해 드리는 일이에요.</p>
+        <div id="featList"></div>
+      </section>
+
+      <section class="view" data-v="sensors" hidden>
+        <div class="top"><button class="back" data-go="dash" aria-label="뒤로">‹</button>센서</div>
+        <span class="lbl">지금 연결</span><div id="sensNow"></div>
+        <span class="lbl" style="margin-top:16px">허브가 나오면 추가할 센서</span><div id="sensLater"></div>
+      </section>
+
+      <section class="view" data-v="log" hidden>
+        <div class="top"><button class="back" data-go="dash" aria-label="뒤로">‹</button>알림 기록</div>
+        <div id="logList"></div>
+        <div class="foot"><button class="btn o" id="logClear">알림 기록 지우기</button></div>
+      </section>
+
+      <section class="view" data-v="history" hidden>
+        <div class="top"><button class="back" data-go="dash" aria-label="뒤로">‹</button>측정 기록<span class="r" id="hCount"></span></div>
+        <div id="chart"></div>
+        <div id="hList"></div>
+        <div class="foot"><button class="btn" id="csv">CSV 파일로 저장</button><button class="btn o" id="hClear">측정 기록 지우기</button></div>
+      </section>
+
+      <div class="dim" id="dChoose" hidden><div class="dlg"><h3>어디에 신고할까요?</h3>
+        <button class="opt" data-num="112">112 경찰<small>도난, 위협, 폭행, 보복운전</small></button>
+        <button class="opt" data-num="119">119 소방·구급<small>부상, 화재, 응급환자</small></button>
+        <div class="bt"><button class="c" data-close>취소</button></div></div></div>
+      <div class="dim" id="dCount" hidden><div class="dlg"><h3 id="cTitle"></h3><div class="cnt" id="cNum">10</div>
+        <p id="cText"></p><p style="font-size:13px;color:#777" id="cBody"></p>
+        <div class="bt"><button class="c" data-close>취소</button><button id="cNow">지금 보내기</button></div></div></div>
+      <div class="toast" id="toast" hidden></div>
+    </div>
+    <div class="homekey"></div>
+  </div>
+
+  <aside class="panel">
+    <h2>시험 도구</h2>
+    <div class="conn" id="connBox"><span class="dot" id="connDot"></span><span id="connText">연결 안 됨</span></div>
+
+    <span class="lbl">진짜 BM6</span>
+    <button class="btn" id="bleConnect">BM6 연결하기</button>
+    <label class="check"><input type="checkbox" id="anyName"> 목록에 BM6가 없으면 모든 기기 보기</label>
+
+    <span class="lbl">가짜 BM6 (배터리 없이 시험)</span>
+    <button class="btn o" id="fakeStart">가짜 BM6 켜기</button>
+    <div class="chips" id="scen" style="margin-top:10px">
+      <button class="chip" data-s="12.70,24">정상</button><button class="chip" data-s="12.05,8">낮음</button><button class="chip" data-s="11.70,-3">방전 위험</button><button class="chip" data-s="14.10,20">시동</button><button class="chip" data-s="drop">전압 급감</button><button class="chip" data-s="12.70,63">고온</button><button class="chip" data-s="12.40,-18">한파</button>
+    </div>
+    <label class="lbl" for="fv">가짜 전압 <b id="fvOut">12.70V</b></label><input type="range" id="fv" min="10.5" max="15" step="0.05" value="12.7">
+
+    <span class="lbl">읽는 간격</span>
+    <div class="chips" data-group="interval"><button class="chip" data-val="5">5초</button><button class="chip" data-val="15">15초</button><button class="chip" data-val="60">1분</button><button class="chip" data-val="900">15분</button></div>
+    <div style="display:flex;gap:8px;margin-top:10px"><button class="btn o sm" id="readNow">지금 읽기</button><button class="btn o sm" id="stop">감시 멈추기</button></div>
+
+    <span class="lbl">PC 알림</span>
+    <button class="btn o sm" id="notiBtn">윈도우 알림 허용</button>
+    <p class="note">알림은 이 PC에만 떠요. 휴대폰으로 보내는 기능은 아직 없어요.</p>
+
+    <span class="lbl">통신 내용</span>
+    <pre id="debug"></pre>
+  </aside>
+</div>
+<script src="bm6.js"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>
