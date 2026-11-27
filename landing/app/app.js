@@ -1,5 +1,10 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  // 설치형 프로그램이거나 주소에 ?user 가 있으면 시험 도구 없이 앱 화면만 보여 줌
+  var DESKTOP = !!window.carmoniDesktop;
+  var USER = DESKTOP || !!window.CARMONI_TEST || /[?&]user\b/.test(location.search);
+  document.body.classList.toggle('user', USER);
+  var FAKE = USER ? '데모' : '가짜';
   var STORE = 'carmoni-pc-v1';
   var ENGINE_V = 13.2, DROP_V = 0.3, HOT = 60, COLD = -15;
 
@@ -66,7 +71,7 @@
     var now = Date.now();
     if (sent[type] && now - sent[type] < Number(S.cool) * 1000) return;
     sent[type] = now;
-    var fakeTag = mode === 'fake' ? '[가짜] ' : '';
+    var fakeTag = mode === 'fake' ? '[' + FAKE + '] ' : '';
     S.alerts.unshift({t: now, title: fakeTag + title, body: body, color: color});
     S.alerts = S.alerts.slice(0, 200); save();
     toast(fakeTag + title + ' — ' + body);
@@ -98,7 +103,7 @@
     try {
       var r = how === 'fake' ? await BM6.readFake(fake.v, fake.t, debug) : await BM6.readDevice(device, debug);
       if (my !== session) return;
-      r.t = Date.now(); r.source = how === 'fake' ? '가짜' : 'BM6';
+      r.t = Date.now(); r.source = how === 'fake' ? FAKE : 'BM6';
       fails = 0;
       r.label = LV[level(r.voltage)][0];   // 측정할 때의 기준으로 판단한 상태를 남김
       judge(r); last = r;
@@ -118,7 +123,7 @@
     }
   }
 
-  function setConn(text, color) { $('connText').textContent = text; $('connDot').style.background = color; }
+  function setConn(text, color) { $('connText').textContent = text; $('connDot').style.background = color; $('uState').textContent = text.replace('가짜 BM6', '데모'); }
   function start(m) { session++; mode = m; last = null; sent = {}; fails = 0; if (current !== 'dash') go('dash'); readOnce(); }
   function stop() { session++; mode = null; clearTimeout(timer); setConn('감시 멈춤', 'var(--line)'); render(); }
 
@@ -126,15 +131,38 @@
     if (!navigator.bluetooth) { toast('이 브라우저는 블루투스를 지원하지 않아요. 크롬이나 엣지에서 열어 주세요.'); return; }
     try {
       var opt = $('anyName').checked ? {acceptAllDevices: true, optionalServices: [0xfff0]} : {filters: [{namePrefix: 'BM6'}], optionalServices: [0xfff0]};
+      if (DESKTOP) { $('pickList').innerHTML = ''; $('dPick').hidden = false; }
       device = await navigator.bluetooth.requestDevice(opt);
+      $('dPick').hidden = true;
       debug('선택 ' + (device.name || '이름 없음'));
       start('ble');
     } catch (e) {
+      $('dPick').hidden = true;
       debug('선택 안 함: ' + e.message);
       if (e.name !== 'NotFoundError') toast('블루투스 연결 실패: ' + e.message);
     }
   });
   $('fakeStart').addEventListener('click', function () { start('fake'); });
+  $('uBle').addEventListener('click', function () { $('bleConnect').click(); });
+  $('uDemo').addEventListener('click', function () { setFake(12.7, 24); start('fake'); });
+  $('uStop').addEventListener('click', stop);
+  // 데모 상황 단추: 시험 도구의 같은 단추를 눌러 줌
+  $('uScen').addEventListener('click', function (e) {
+    var c = e.target.closest('[data-u]'); if (!c) return;
+    document.querySelector('#scen [data-s="' + c.dataset.u + '"]').click();
+  });
+  // 설치형 프로그램: 블루투스 기기 고르기 창
+  if (DESKTOP) {
+    window.carmoniDesktop.onDevices(function (list) {
+      $('dPick').hidden = false;
+      $('pickList').innerHTML = list.map(function (d) { return '<button class="opt" data-dev="' + esc(d.id) + '">' + esc(d.name || '이름 없음') + '<small>눌러서 연결</small></button>'; }).join('');
+    });
+    $('pickList').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-dev]'); if (!b) return;
+      e.stopPropagation(); $('dPick').hidden = true; window.carmoniDesktop.choose(b.dataset.dev);
+    });
+    $('pickCancel').addEventListener('click', function () { $('dPick').hidden = true; window.carmoniDesktop.choose(''); });
+  }
   $('readNow').addEventListener('click', readOnce);
   $('stop').addEventListener('click', stop);
   function setFake(v, t) {
@@ -175,7 +203,7 @@
     var r = recommended();
     $('recommend').innerHTML = '<b>추천 기준 ' + r.low.toFixed(1) + 'V / ' + r.cut.toFixed(1) + 'V</b><br>' + esc(S.btype === '모르겠어요' ? '일반' : S.btype) + ' ' + esc(S.cap) + ' 배터리 기준이에요.';
     $('carName').textContent = ((S.maker + ' ' + S.model).trim()) || '내 차';
-    var w = $('watch'); w.textContent = mode === 'fake' ? '● 가짜 BM6' : mode === 'ble' ? (fails ? '● 연결 확인' : '● 감시 중') : '○ 연결 안 됨';
+    var w = $('watch'); w.textContent = mode === 'fake' ? (USER ? '● 데모' : '● 가짜 BM6') : mode === 'ble' ? (fails ? '● 연결 확인' : '● 감시 중') : '○ 연결 안 됨';
     w.style.color = mode ? (fails ? 'var(--dan)' : mode === 'fake' ? 'var(--cau)' : 'var(--ok)') : '';
 
     var lo = 11, hi = 15;
@@ -188,7 +216,7 @@
       h += '<div class="fill" style="width:' + pct(shown.voltage) + '%;background:' + LV[lv][1] + '"></div><div class="mk" style="left:' + pct(shown.voltage) + '%"></div>';
       $('dV').textContent = shown.voltage.toFixed(2);
       $('dState').textContent = LV[lv][0]; $('dState').style.color = LV[lv][1];
-      $('dSub').textContent = '충전량 ' + shown.soc + '%, ' + shown.temp + '°C, ' + hhmmss(shown.t) + (shown.source === '가짜' ? ' (가짜)' : '') + (last ? '' : ' (지난 기록)');
+      $('dSub').textContent = '충전량 ' + shown.soc + '%, ' + shown.temp + '°C, ' + hhmmss(shown.t) + (shown.source !== 'BM6' ? ' (' + shown.source + ')' : '') + (last ? '' : ' (지난 기록)');
     } else {
       $('dV').textContent = '--.--'; $('dState').textContent = '측정 전'; $('dState').style.color = ''; $('dSub').textContent = 'BM6를 연결해 주세요';
     }
@@ -203,8 +231,9 @@
     $('fAlert').textContent = !last ? '측정 전' : issues.length ? '⚠ ' + issues.join(', ') : '이상 없음';
     $('fAlert').style.color = issues.length ? 'var(--cau)' : '';
     $('sSum').textContent = (mode ? 1 : 0) + '개 연결';
-    $('sSub').textContent = mode === 'fake' ? '가짜 BM6' : 'BM6';
-    $('dHint').innerHTML = mode ? '<b>' + (Number(S.interval) < 60 ? S.interval + '초' : S.interval / 60 + '분') + '마다 읽어요.</b><br>이 창을 닫거나 PC가 절전되면 감시가 멈춰요.' : '<b>시험 시작</b><br>오른쪽 <b>시험 도구</b>에서 BM6 연결하기 또는 가짜 BM6 켜기를 눌러 주세요.';
+    $('sSub').textContent = mode === 'fake' ? (USER ? '데모' : '가짜 BM6') : 'BM6';
+    $('uBle').hidden = mode === 'ble'; $('uDemo').hidden = !!mode; $('uStop').hidden = !mode; $('uScen').hidden = mode !== 'fake';
+    $('dHint').innerHTML = mode ? '<b>' + (Number(S.interval) < 60 ? S.interval + '초' : S.interval / 60 + '분') + '마다 읽어요.</b><br>이 창을 닫거나 PC가 절전되면 감시가 멈춰요.' : USER ? '<b>시작하기</b><br>BM6 연결하기를 누르세요. 기기가 없으면 데모 보기로 둘러볼 수 있어요.' : '<b>시험 시작</b><br>오른쪽 <b>시험 도구</b>에서 BM6 연결하기 또는 가짜 BM6 켜기를 눌러 주세요.';
 
     $('featList').innerHTML = FEATS.map(function (f) {
       if (!f.id) return row('var(--line)', f.name, f.sens, '<span style="color:var(--muted)">' + f.na + '</span>');

@@ -113,3 +113,18 @@ select option{background:var(--ink)}
 .check{display:flex;gap:7px;align-items:center;font-size:12.5px;color:var(--muted);margin-top:8px}
 pre#debug{background:#05080c;border-radius:10px;padding:10px;font-size:11px;line-height:1.6;height:150px;overflow:auto;white-space:pre-wrap;word-break:break-all;margin:0;color:#8fe0d3}
 .panel .btn.sm{flex:1;min-width:0}
+
+/* 사용자용(설치형) 화면: 창 전체가 앱 화면 */
+.useronly{display:none}
+body.user .useronly{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+body.user .useronly .lbl{margin:0}
+body.user .useronly .chips{flex-direction:row;flex-wrap:wrap}
+body.user .useronly .btn.sm{height:42px;font-size:14px}
+body.user{padding:0;background:var(--ink)}
+body.user .side,body.user .panel,body.user .speaker,body.user .homekey{display:none}
+body.user .wrap{display:block;max-width:520px}
+body.user .device{width:100%;padding:0;border-radius:0;background:none;box-shadow:none}
+body.user .screen{height:100vh;border-radius:0}
+body.user .sos{margin-top:14px}
+body.user .toast{bottom:20px}
+.red{color:#ff6b6b;font-weight:700}

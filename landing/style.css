@@ -70,6 +70,8 @@ h2{font-size:clamp(26px,3.6vw,38px);line-height:1.35;letter-spacing:-1px;margin:
 .os h3{margin:16px 0 2px;font-size:19px;font-weight:500}
 .os p{margin:0 0 22px;color:var(--muted);font-size:14.5px}
 .os .btn{margin-top:auto}
+.os .btn+.btn{margin-top:10px}
+.red{color:#ff6b6b;font-weight:700}
 .os .btn[aria-disabled]{background:none;border:1px dashed var(--line);color:var(--muted);font-weight:500}
 
 .two{display:grid;grid-template-columns:1fr 1.4fr;gap:48px}
